@@ -78,6 +78,23 @@ export async function loadHeaderFooter() {
   renderWithTemplate(footerTemplate, footerElement);
 
   superscript();
+  updateAuthLink();
+}
+
+export function updateAuthLink() {
+  const loginLink = document.querySelector(".login-link");
+  if (!loginLink) return;
+
+  const token = localStorage.getItem("so_token");
+  if (token) {
+    loginLink.textContent = "Logout";
+    loginLink.href = "#";
+    loginLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("so_token");
+      window.location.assign("/index.html");
+    });
+  }
 }
 
 // Display an alert message at the top of the page

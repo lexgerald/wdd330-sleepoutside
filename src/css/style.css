@@ -209,9 +209,75 @@ button {
   font-size: 1.2rem;
 }
 
+/* AUTHENTICATION: Login Link & Form & Error Message */
+.login-link {
+  text-decoration: none;
+  color: var(--dark-grey);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--small-font);
+  white-space: nowrap;
+}
+
+.login-link:hover {
+  color: var(--tertiary-color);
+  text-decoration: underline;
+}
+
+.login-page {
+  max-width: 900px;
+  margin: auto;
+}
+
+.login-page h1 {
+  padding: 1rem;
+}
+
+#login-form {
+  max-width: 460px;
+  margin: 0 auto 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--light-grey);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#login-form label {
+  font-size: var(--small-font);
+  font-weight: 600;
+}
+
+#login-form input {
+  padding: 0.6rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#login-form button[type="submit"] {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-radius: 4px;
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+#login-error {
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  font-size: var(--small-font);
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+
 /* ---------- Cart icon ---------- */
 .cart {
-  padding-top: 1em;
+  padding-top: 0.3em;
   position: relative;
   text-align: center;
   flex-shrink: 0;
@@ -757,6 +823,39 @@ main.divider a[href*="checkout"]:hover {
   background: var(--light-grey);
 }
 
+/* ---------- Orders ---------- */
+.orders {
+  max-width: 900px;
+  margin: auto;
+  padding: 1rem;
+}
+
+.orders h1 {
+  margin-bottom: 1rem;
+}
+
+.order-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.order-card {
+  border: 1px solid var(--light-grey);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.order-card h2 {
+  font-size: var(--large-font);
+  margin-bottom: 0.5rem;
+}
+
+.order-card p {
+  padding: 0.25rem 0;
+  font-size: var(--small-font);
+}
+
 /* ---------- Desktop ---------- */
 @media screen and (min-width: 500px) {
   body {
@@ -786,6 +885,10 @@ main.divider a[href*="checkout"]:hover {
   }
 
   .checkout-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .order-list {
     grid-template-columns: 1fr 1fr;
   }
 }
