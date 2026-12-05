@@ -920,3 +920,22 @@ main.divider a[href*="checkout"]:hover {
     margin: 0.5rem 0;
   }
 }
+
+/* Discount flag on product detail */
+.discount-flag {
+  display: inline-block;
+  background-color: var(--tertiary-color);
+  color: white;
+  font-weight: bold;
+  padding: 0.4em 0.8em;
+  border-radius: 6px;
+  margin: 0.5em 0;
+}
+
+.discount-flag__original {
+  display: block;
+  font-weight: normal;
+  font-size: var(--small-font);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
