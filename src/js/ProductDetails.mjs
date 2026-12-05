@@ -128,12 +128,23 @@ function productDetailsTemplate(product) {
     product.FinalPrice,
     product.SuggestedRetailPrice
   );
+  // Amount saved in dollars (only when the product is discounted)
+  const savings = product.SuggestedRetailPrice - product.FinalPrice;
+
+  const discountFlag =
+    savings > 0
+      ? `<p class="discount-flag">
+          Save $${savings.toFixed(2)} (${discount}% off)
+          <span class="discount-flag__original">Was $${product.SuggestedRetailPrice.toFixed(2)}</span>
+        </p>`
+      : "";
+
   return `<section class="product-detail">
     <h3>${product.Brand.Name}</h3>
     <h2 class="divider">${product.NameWithoutBrand}</h2>
     <img class="divider" src="${product.Images.PrimaryLarge}" alt="${product.Name}" />
     <p class="product-card__price">$${product.FinalPrice}</p>
-    ${discount > 0 ? `<p>Discounted at ${discount}% off!</p>` : ""}
+    ${discountFlag}
     <p class="product__color">${product.Colors[0].ColorName}</p>
     <p class="product__description">${product.DescriptionHtmlSimple}</p>
     <div class="product-detail__add">
